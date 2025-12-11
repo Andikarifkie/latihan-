@@ -1,10 +1,33 @@
 const routes = [
   {
-    path: '/',
+    path: '/admin',
     component: () => import('layouts/MainLayout.vue'),
     children: [
-      { path: '', component: () => import('pages/IndexPage.vue') }
+      { path: '', component: () => import('pages/IndexPage.vue'),
+        name: 'dashboardAdmin'
+      },
+      {
+        path: '/genre',
+        component: () => import('pages/admin/genre/IndexPage.vue'),
+        name: 'genreAdmin'
+      },
+      {
+        path: '/movie',
+        component: () => import('pages/admin/movie/MoviePage.vue'),
+        name: 'movieAdmin'
+      },
     ]
+  },
+
+  {
+    path: '/',
+    component: () => import('pages/auth/LoginPage.vue'),
+    name: 'LoginPage'
+  },
+  {
+    path: '/registrasi',
+    component: () => import('pages/auth/RegisterPage.vue'),
+    name: 'RegisterPage'
   },
 
   // Always leave this as last one,
